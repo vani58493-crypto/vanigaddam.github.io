@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Vani Padma Priya | Software Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --ink: #0d1117;
+    --bg: #f5f2eb;
+    --cream: #faf8f3;
+    --accent: #c84b31;
+    --accent2: #2d6a8f;
+    --mid: #5a5a5a;
+    --border: #e0dbd0;
+    --card: #ffffff;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(245,242,235,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: 0.01em;
+  }
+  .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--mid);
+    font-size: 0.88rem; font-weight: 500; letter-spacing: 0.04em;
+    text-transform: uppercase; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    padding-top: 5rem;
+    overflow: hidden;
+    position: relative;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 4rem 3rem 4rem 4rem;
+  }
+  .hero-eyebrow {
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 1.4rem;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block; width: 2rem; height: 1px; background: var(--accent);
+  }
+  .hero-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(3rem, 5vw, 4.5rem);
+    line-height: 1.05;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+  }
+  .hero-name em {
+    font-style: italic; color: var(--accent);
+  }
+  .hero-title {
+    font-size: 1.05rem; color: var(--mid); font-weight: 400;
+    margin-bottom: 2rem; margin-top: 0.6rem;
+    letter-spacing: 0.01em;
+  }
+  .hero-desc {
+    font-size: 1rem; color: var(--mid); max-width: 460px;
+    line-height: 1.75; margin-bottom: 2.4rem;
+  }
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--ink); color: #fff;
+    padding: 0.8rem 1.8rem; border-radius: 2px;
+    text-decoration: none; font-size: 0.88rem; font-weight: 600;
+    letter-spacing: 0.04em; text-transform: uppercase;
+    transition: background 0.2s, transform 0.15s;
+    border: 2px solid var(--ink);
+  }
+  .btn-primary:hover { background: var(--accent); border-color: var(--accent); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent; color: var(--ink);
+    padding: 0.8rem 1.8rem; border-radius: 2px;
+    text-decoration: none; font-size: 0.88rem; font-weight: 600;
+    letter-spacing: 0.04em; text-transform: uppercase;
+    transition: all 0.2s; border: 2px solid var(--ink);
+  }
+  .btn-outline:hover { background: var(--ink); color: #fff; transform: translateY(-2px); }
+
+  .hero-right {
+    position: relative; overflow: hidden;
+    background: var(--ink);
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+  }
+  .hero-graphic {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, #1e3a5f 0%, var(--ink) 60%);
+  }
+  .hero-stat-grid {
+    position: relative; z-index: 2;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; padding: 3rem;
+  }
+  .hero-stat {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 4px; padding: 1.6rem;
+    backdrop-filter: blur(4px);
+  }
+  .hero-stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.8rem; color: #fff; line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+  .hero-stat-num span { color: var(--accent); }
+  .hero-stat-label {
+    font-size: 0.78rem; color: rgba(255,255,255,0.5);
+    letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500;
+  }
+  .hero-scroll {
+    position: absolute; bottom: 2rem; left: 4rem;
+    display: flex; align-items: center; gap: 0.6rem;
+    font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--mid); text-decoration: none;
+  }
+  .hero-scroll::after {
+    content: ''; display: block; width: 1px; height: 2rem;
+    background: var(--mid); animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse { 0%,100%{opacity:0.3} 50%{opacity:1} }
+
+  /* SKILLS TICKER */
+  .ticker-wrap {
+    background: var(--accent); color: #fff;
+    padding: 0.7rem 0; overflow: hidden;
+    border-top: 2px solid #a33b23; border-bottom: 2px solid #a33b23;
+  }
+  .ticker {
+    display: flex; gap: 3rem; white-space: nowrap;
+    animation: ticker 20s linear infinite;
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+  }
+  .ticker span::before { content: '✦'; margin-right: 1rem; opacity: 0.6; }
+  @keyframes ticker { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+  /* SECTIONS */
+  section { padding: 5rem 4rem; max-width: 1200px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 0.8rem;
+    display: flex; align-items: center; gap: 0.7rem;
+  }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    line-height: 1.15; margin-bottom: 1rem; color: var(--ink);
+  }
+  .section-sub { color: var(--mid); font-size: 1rem; max-width: 600px; line-height: 1.7; margin-bottom: 3rem; }
+
+  /* ABOUT */
+  #about { background: var(--cream); max-width: 100%; padding: 5rem 4rem; }
+  .about-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.4fr; gap: 5rem; align-items: start; }
+  .about-certs { margin-top: 2rem; }
+  .cert-chip {
+    display: inline-block; background: var(--bg); border: 1px solid var(--border);
+    border-radius: 2px; padding: 0.4rem 0.9rem; font-size: 0.78rem;
+    margin: 0.3rem 0.3rem 0 0; font-weight: 500; color: var(--ink);
+    letter-spacing: 0.02em;
+  }
+  .cert-chip.azure { border-left: 3px solid #0078D4; }
+  .cert-chip.aws { border-left: 3px solid #FF9900; }
+  .cert-chip.pbi { border-left: 3px solid #F2C811; }
+  .about-stack { }
+  .stack-group { margin-bottom: 1.5rem; }
+  .stack-group-label {
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--accent2); margin-bottom: 0.6rem;
+  }
+  .stack-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .pill {
+    background: var(--card); border: 1px solid var(--border); border-radius: 2px;
+    padding: 0.35rem 0.8rem; font-size: 0.82rem; font-weight: 500; color: var(--ink);
+    transition: all 0.2s;
+  }
+  .pill:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  /* EXPERIENCE */
+  #experience { }
+  .exp-entry {
+    display: grid; grid-template-columns: 160px 1fr; gap: 2.5rem;
+    padding: 2rem 0; border-bottom: 1px solid var(--border);
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .exp-entry.visible { opacity: 1; transform: translateY(0); }
+  .exp-period { font-size: 0.8rem; color: var(--mid); font-weight: 500; padding-top: 0.2rem; }
+  .exp-company { font-family: 'DM Serif Display', serif; font-size: 1.3rem; color: var(--ink); margin-bottom: 0.2rem; }
+  .exp-role { font-size: 0.85rem; color: var(--accent); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.8rem; }
+  .exp-bullets { list-style: none; }
+  .exp-bullets li { font-size: 0.92rem; color: var(--mid); padding: 0.25rem 0 0.25rem 1rem; position: relative; line-height: 1.6; }
+  .exp-bullets li::before { content: '—'; position: absolute; left: 0; color: var(--accent); }
+
+  /* PROJECTS */
+  #projects { background: var(--ink); max-width: 100%; padding: 5rem 4rem; color: #fff; }
+  #projects .section-label { color: #f0a090; }
+  #projects .section-label::after { background: rgba(255,255,255,0.1); }
+  #projects .section-title { color: #fff; }
+  #projects .section-sub { color: rgba(255,255,255,0.55); }
+  .projects-inner { max-width: 1200px; margin: 0 auto; }
+  .project-card {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 4px; padding: 2.5rem; margin-bottom: 1.5rem;
+    display: grid; grid-template-columns: 1fr auto;
+    gap: 2rem; align-items: start;
+    transition: background 0.2s, transform 0.2s;
+    cursor: default;
+  }
+  .project-card:hover { background: rgba(255,255,255,0.09); transform: translateY(-3px); }
+  .project-num {
+    font-family: 'DM Serif Display', serif; font-size: 3rem; color: rgba(255,255,255,0.08);
+    line-height: 1; position: absolute; top: -0.5rem; left: 0;
+  }
+  .project-info { position: relative; padding-left: 3rem; }
+  .project-tag {
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 0.6rem;
+  }
+  .project-name {
+    font-family: 'DM Serif Display', serif; font-size: 1.6rem; color: #fff;
+    margin-bottom: 0.7rem;
+  }
+  .project-desc { font-size: 0.9rem; color: rgba(255,255,255,0.55); line-height: 1.7; }
+  .project-tech { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+  .tech-tag {
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 2px; padding: 0.25rem 0.6rem; font-size: 0.75rem;
+    color: rgba(255,255,255,0.6); font-weight: 500;
+  }
+  .project-links { display: flex; flex-direction: column; gap: 0.7rem; flex-shrink: 0; }
+  .proj-link {
+    display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem;
+    font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+    color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.2s;
+    white-space: nowrap;
+  }
+  .proj-link:hover { color: #fff; }
+  .proj-link svg { width: 14px; height: 14px; }
+
+  /* CONTACT */
+  #contact { text-align: center; padding: 6rem 4rem; }
+  .contact-grid {
+    display: flex; justify-content: center; gap: 2rem;
+    flex-wrap: wrap; margin-top: 2.5rem;
+  }
+  .contact-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 4px;
+    padding: 1.6rem 2.2rem; text-decoration: none; color: var(--ink);
+    transition: all 0.2s; min-width: 200px;
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  }
+  .contact-card:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+  .contact-icon { font-size: 1.5rem; }
+  .contact-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mid); }
+  .contact-value { font-size: 0.9rem; font-weight: 600; color: var(--ink); }
+
+  /* FOOTER */
+  footer {
+    text-align: center; padding: 2rem 4rem; font-size: 0.8rem;
+    color: var(--mid); border-top: 1px solid var(--border);
+  }
+
+  /* ANIMATIONS */
+  .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-right { display: none; }
+    .hero-left { padding: 6rem 1.5rem 3rem; }
+    section { padding: 3.5rem 1.5rem; }
+    #about, #projects, #contact { padding: 3.5rem 1.5rem; }
+    .about-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .exp-entry { grid-template-columns: 1fr; gap: 0.5rem; }
+    .project-card { grid-template-columns: 1fr; }
+    .contact-grid { flex-direction: column; align-items: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Vani.</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Software Engineer</div>
+    <h1 class="hero-name">G. Vani<br><em>Padma Priya</em></h1>
+    <p class="hero-title">Full-Stack .NET Developer · Azure Certified</p>
+    <p class="hero-desc">
+      Building robust, scalable web applications with ASP.NET MVC, C#, and SQL Server.
+      2 years of professional experience crafting clean code and seamless user experiences.
+    </p>
+    <div class="hero-ctas">
+      <a href="#projects" class="btn-primary">View My Work</a>
+      <a href="#contact" class="btn-outline">Get In Touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-graphic"></div>
+    <div class="hero-stat-grid">
+      <div class="hero-stat">
+        <div class="hero-stat-num">2<span>+</span></div>
+        <div class="hero-stat-label">Years Experience</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">3<span>+</span></div>
+        <div class="hero-stat-label">Certifications</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">10<span>+</span></div>
+        <div class="hero-stat-label">Technologies</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">∞</div>
+        <div class="hero-stat-label">Lines of Code</div>
+      </div>
+    </div>
+  </div>
+  <a href="#about" class="hero-scroll">Scroll</a>
+</div>
+
+<!-- SKILLS TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span>ASP.NET MVC</span><span>C#</span><span>SQL Server</span><span>MySQL</span>
+    <span>Entity Framework</span><span>RESTful APIs</span><span>Azure</span>
+    <span>Power BI</span><span>Bootstrap</span><span>jQuery</span><span>Git</span>
+    <span>Docker</span><span>Angular</span><span>Azure DevOps</span>
+    <span>ASP.NET MVC</span><span>C#</span><span>SQL Server</span><span>MySQL</span>
+    <span>Entity Framework</span><span>RESTful APIs</span><span>Azure</span>
+    <span>Power BI</span><span>Bootstrap</span><span>jQuery</span><span>Git</span>
+    <span>Docker</span><span>Angular</span><span>Azure DevOps</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div id="about">
+  <div class="about-inner">
+    <div>
+      <div class="section-label">About Me</div>
+      <h2 class="section-title">Turning ideas into elegant solutions</h2>
+      <p style="color:var(--mid);line-height:1.8;margin-bottom:1rem;font-size:0.95rem;">
+        I'm a Software Engineer with a background in Electrical &amp; Electronics Engineering who discovered a passion for building web applications. At Kaar Infotech, I develop full-stack solutions that are clean, scalable, and user-focused.
+      </p>
+      <p style="color:var(--mid);line-height:1.8;font-size:0.95rem;">
+        I thrive in Agile environments where collaboration and continuous improvement are the norm. Outside of code, I'm always leveling up — currently diving deeper into Azure cloud services and modern frontend frameworks.
+      </p>
+      <div class="about-certs">
+        <div style="font-size:0.72rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink);margin-bottom:0.7rem;">Certifications</div>
+        <span class="cert-chip azure">AZ-900 Azure Fundamentals</span>
+        <span class="cert-chip pbi">PL-300 Power BI Analyst</span>
+        <span class="cert-chip pbi">PL-900 Power Platform</span>
+        <span class="cert-chip aws">AWS Cloud Foundations</span>
+      </div>
+    </div>
+    <div class="about-stack fade-in">
+      <div class="stack-group">
+        <div class="stack-group-label">Backend</div>
+        <div class="stack-pills">
+          <span class="pill">ASP.NET MVC</span>
+          <span class="pill">ASP.NET Core</span>
+          <span class="pill">C#</span>
+          <span class="pill">Entity Framework</span>
+          <span class="pill">RESTful APIs</span>
+          <span class="pill">.NET Framework</span>
+        </div>
+      </div>
+      <div class="stack-group">
+        <div class="stack-group-label">Frontend</div>
+        <div class="stack-pills">
+          <span class="pill">HTML5</span>
+          <span class="pill">CSS3</span>
+          <span class="pill">Bootstrap</span>
+          <span class="pill">jQuery</span>
+          <span class="pill">JavaScript</span>
+          <span class="pill">Angular</span>
+        </div>
+      </div>
+      <div class="stack-group">
+        <div class="stack-group-label">Database & Analytics</div>
+        <div class="stack-pills">
+          <span class="pill">SQL Server</span>
+          <span class="pill">MySQL</span>
+          <span class="pill">Power BI</span>
+        </div>
+      </div>
+      <div class="stack-group">
+        <div class="stack-group-label">Tools & Cloud</div>
+        <div class="stack-pills">
+          <span class="pill">Azure</span>
+          <span class="pill">Azure DevOps</span>
+          <span class="pill">Docker</span>
+          <span class="pill">Git</span>
+          <span class="pill">Visual Studio</span>
+          <span class="pill">Postman</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Career</div>
+  <h2 class="section-title">Work Experience</h2>
+  <div class="exp-entry">
+    <div class="exp-period">May 2024 — Present</div>
+    <div>
+      <div class="exp-company">Kaar Infotech Private Limited</div>
+      <div class="exp-role">Software Engineer · Chennai, India</div>
+      <ul class="exp-bullets">
+        <li>Developed full-stack web applications using ASP.NET MVC, C#, Entity Framework, and SQL Server.</li>
+        <li>Implemented CRUD operations and business logic using MVC architecture.</li>
+        <li>Designed responsive UIs using HTML, CSS, Bootstrap, and jQuery.</li>
+        <li>Integrated backend APIs with frontend components for seamless data flow.</li>
+        <li>Worked in Agile teams using Git and Azure DevOps for version control.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<div id="projects">
+  <div class="projects-inner">
+    <div class="section-label">Portfolio</div>
+    <h2 class="section-title">Featured Projects</h2>
+    <p class="section-sub">A selection of systems and applications I've built from the ground up.</p>
+
+    <div class="project-card fade-in">
+      <div class="project-info">
+        <div class="project-num">01</div>
+        <div class="project-tag">Full-Stack Web App</div>
+        <div class="project-name">Event Management System</div>
+        <p class="project-desc">
+          A comprehensive platform to manage events, speakers, and participant registrations. Features full CRUD operations, a responsive UI, and RESTful API integration — built with a clean MVC architecture.
+        </p>
+        <div class="project-tech">
+          <span class="tech-tag">ASP.NET MVC</span>
+          <span class="tech-tag">C#</span>
+          <span class="tech-tag">Entity Framework</span>
+          <span class="tech-tag">SQL Server</span>
+          <span class="tech-tag">Bootstrap</span>
+          <span class="tech-tag">jQuery</span>
+        </div>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/VaniGaddam" class="proj-link" target="_blank">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+
+    <div class="project-card fade-in" style="transition-delay:0.15s">
+      <div class="project-info">
+        <div class="project-num">02</div>
+        <div class="project-tag">Coming Soon</div>
+        <div class="project-name">Power BI Sales Dashboard</div>
+        <p class="project-desc">
+          Interactive business intelligence dashboard visualizing KPIs, regional sales, and trend analysis. Leverages DAX queries and custom visuals to deliver executive-level insights at a glance.
+        </p>
+        <div class="project-tech">
+          <span class="tech-tag">Power BI</span>
+          <span class="tech-tag">DAX</span>
+          <span class="tech-tag">SQL Server</span>
+          <span class="tech-tag">MySQL</span>
+        </div>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/VaniGaddam" class="proj-link" target="_blank">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Let's Connect</div>
+  <h2 class="section-title">Open to Opportunities</h2>
+  <p class="section-sub" style="margin:0 auto 0;text-align:center;">
+    Whether you're looking to collaborate, hire, or just say hello — my inbox is always open.
+  </p>
+  <div class="contact-grid">
+    <a href="mailto:vani58493@gmail.com" class="contact-card">
+      <div class="contact-icon">✉️</div>
+      <div class="contact-label">Email</div>
+      <div class="contact-value">vani58493@gmail.com</div>
+    </a>
+    <a href="tel:+917569429565" class="contact-card">
+      <div class="contact-icon">📞</div>
+      <div class="contact-label">Phone</div>
+      <div class="contact-value">+91 7569429565</div>
+    </a>
+    <a href="https://linkedin.com/in/vani-gaddam" target="_blank" class="contact-card">
+      <div class="contact-icon">💼</div>
+      <div class="contact-label">LinkedIn</div>
+      <div class="contact-value">Vani Gaddam</div>
+    </a>
+    <a href="https://github.com/VaniGaddam" target="_blank" class="contact-card">
+      <div class="contact-icon">🐙</div>
+      <div class="contact-label">GitHub</div>
+      <div class="contact-value">VaniGaddam</div>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 G. Vani Padma Priya · Designed &amp; Built with ♥</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.fade-in, .exp-entry').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
